@@ -2,7 +2,6 @@ import argparse
 import random
 import matplotlib.pyplot as plt
 
-
 def simulate_stop_and_wait(
     num_packets=500,
     loss_prob=0.05,
@@ -45,7 +44,6 @@ def simulate_stop_and_wait(
         "retransmissions": retransmissions,
         "efficiency": efficiency,
     }
-
 
 def simulate_go_back_n(
     num_packets=500,
@@ -113,7 +111,6 @@ def simulate_go_back_n(
         "efficiency": efficiency,
     }
 
-
 def parse_float_list(raw_text, as_percent=False):
     """Chuyển chuỗi số phân tách bởi dấu phẩy thành danh sách float."""
     items = [x.strip() for x in raw_text.split(",") if x.strip()]
@@ -127,14 +124,12 @@ def parse_float_list(raw_text, as_percent=False):
         vals.append(v)
     return vals
 
-
 def parse_int_list(raw_text):
     """Chuyển chuỗi số nguyên phân tách bởi dấu phẩy thành danh sách int."""
     items = [int(x.strip()) for x in raw_text.split(",") if x.strip()]
     if not items:
         raise ValueError("Danh sách kích thước cửa sổ không được rỗng.")
     return items
-
 
 def prompt_interactive_params():
     """Nhập tham số tương tác từ bàn phím (nhấn Enter để dùng giá trị gợi ý)."""
@@ -150,7 +145,7 @@ def prompt_interactive_params():
     t_frame = ask("Thời gian truyền 1 khung t_frame (ms)", 1.0, float)
     t_prop = ask("Trễ lan truyền 1 chiều t_prop (ms)", 10.0, float)
 
-    suggested_timeout = round(t_frame + 2.0 * t_prop + 1.0, 4)
+    suggested_timeout = round(2.0 * t_prop + 2.0, 4)
     timeout = ask("Ngưỡng Timeout (ms)", suggested_timeout, float)
 
     loss_rates = ask(
@@ -193,7 +188,6 @@ def prompt_interactive_params():
         "save_chart": save_chart,
         "chart_file": chart_file,
     }
-
 
 def run_simulation_and_display(cfg):
     w_main = cfg["default_window"]
@@ -300,7 +294,6 @@ def run_simulation_and_display(cfg):
         print(f"\nĐã lưu biểu đồ tại: {cfg['chart_file']}")
     plt.show()
 
-
 def build_cli_parser():
     parser = argparse.ArgumentParser(
         description="Mô phỏng giao thức Stop-and-Wait ARQ và Go-Back-N ARQ với tham số tùy chỉnh."
@@ -339,7 +332,6 @@ def build_cli_parser():
     parser.add_argument("--output", type=str, default="ket_qua_mo_phong.png", help="Tên file ảnh biểu đồ")
     return parser
 
-
 def main():
     parser = build_cli_parser()
     args = parser.parse_args()
@@ -371,7 +363,5 @@ def main():
 
     run_simulation_and_display(cfg)
 
-
 if __name__ == "__main__":
     main()
-    
